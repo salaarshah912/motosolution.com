@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moto Solution | Beyond 101</title>
+  <meta name="description" content="Moto Solution is a premium AGV helmet showroom concept with professional fitting, helmet care, and rider-focused product guidance.">
+  <style>
+    :root {
+      --black: #08090a;
+      --ink: #151719;
+      --charcoal: #202326;
+      --steel: #6d747b;
+      --light: #f5f5f2;
+      --white: #ffffff;
+      --line: rgba(21, 23, 25, .12);
+      --line-dark: rgba(255, 255, 255, .13);
+      --red: #d7192f;
+      --red-dark: #a80f20;
+      --gold: #c9a35b;
+      --radius: 6px;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--light);
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .page {
+      min-height: 100vh;
+      overflow: hidden;
+      background: var(--light);
+    }
+
+    .nav {
+      position: fixed;
+      z-index: 50;
+      top: 0;
+      right: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px clamp(20px, 4vw, 58px);
+      color: var(--white);
+      background: rgba(8, 9, 10, .82);
+      border-bottom: 1px solid var(--line-dark);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      background: var(--red);
+      clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
+      font-weight: 950;
+      line-height: 1;
+    }
+
+    .brand-name {
+      display: grid;
+      gap: 3px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .brand-name span {
+      color: rgba(255, 255, 255, .62);
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2.4vw, 36px);
+      color: rgba(255, 255, 255, .72);
+      font-size: .78rem;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      padding: 8px 0;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .nav-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 16px;
+      border: 1px solid rgba(255, 255, 255, .26);
+      border-radius: var(--radius);
+      color: var(--white);
+      font-size: .78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 94vh;
+      display: grid;
+      align-items: center;
+      padding: 112px clamp(20px, 4vw, 58px) 38px;
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(8, 9, 10, .92) 0%, rgba(8, 9, 10, .76) 42%, rgba(8, 9, 10, .28) 100%),
+        radial-gradient(circle at 76% 44%, rgba(215, 25, 47, .2), transparent 28rem),
+        linear-gradient(135deg, #090a0c 0%, #1b1f22 55%, #35383b 100%);
+      isolation: isolate;
+    }
+
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 96px 96px,
+        linear-gradient(0deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 96px 96px;
+      mask-image: linear-gradient(90deg, #000, transparent 78%);
+    }
+
+    .hero-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, .86fr) minmax(410px, 1fr);
+      gap: clamp(24px, 4.5vw, 72px);
+      align-items: center;
+      width: min(1220px, 100%);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 22px;
+      color: rgba(255, 255, 255, .7);
+      font-size: .78rem;
+      font-weight: 900;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 42px;
+      height: 2px;
+      content: "";
+      background: var(--red);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 700px;
+      margin-bottom: 24px;
+      font-size: clamp(4rem, 8.8vw, 8rem);
+      font-weight: 950;
+      line-height: .84;
+      text-transform: uppercase;
+    }
+
+    h1 span {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1.6px rgba(255, 255, 255, .82);
+    }
+
+    .hero-copy {
+      max-width: 550px;
+      margin-bottom: 34px;
+      color: rgba(255, 255, 255, .72);
+      font-size: clamp(1rem, 1.45vw, 1.16rem);
+      line-height: 1.72;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: .82rem;
+      font-weight: 920;
+      text-transform: uppercase;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: var(--white);
+      background: var(--red);
+    }
+
+    .btn-primary:hover {
+      background: var(--red-dark);
+    }
+
+    .btn-secondary {
+      color: var(--white);
+      border-color: rgba(255, 255, 255, .22);
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .hero-product {
+      position: relative;
+      min-height: 585px;
+      display: grid;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .hero-product::before {
+      position: absolute;
+      width: min(520px, 90%);
+      aspect-ratio: 1;
+      content: "";
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,.08), transparent 62%);
+    }
+
+    .product-label {
+      position: absolute;
+      right: 6%;
+      bottom: 12%;
+      display: grid;
+      gap: 4px;
+      min-width: 190px;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: var(--radius);
+      background: rgba(8, 9, 10, .5);
+      backdrop-filter: blur(18px);
+    }
+
+    .product-label strong {
+      font-size: .82rem;
+      text-transform: uppercase;
+    }
+
+    .product-label span {
+      color: rgba(255,255,255,.58);
+      font-size: .78rem;
+      line-height: 1.45;
+    }
+
+    .helmet {
+      position: relative;
+      z-index: 2;
+      width: min(720px, 100%);
+      filter: drop-shadow(0 36px 54px rgba(0,0,0,.5));
+    }
+
+    .trust-strip {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      width: min(1220px, 100%);
+      margin: -1px auto 0;
+      border: 1px solid var(--line-dark);
+      background: rgba(8, 9, 10, .84);
+      backdrop-filter: blur(12px);
+    }
+
+    .trust-item {
+      padding: 19px 20px;
+      border-right: 1px solid var(--line-dark);
+    }
+
+    .trust-item:last-child {
+      border-right: 0;
+    }
+
+    .trust-item strong {
+      display: block;
+      color: var(--white);
+      font-size: 1.18rem;
+      line-height: 1;
+    }
+
+    .trust-item span {
+      display: block;
+      margin-top: 7px;
+      color: rgba(255, 255, 255, .56);
+      font-size: .76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    section {
+      padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 58px);
+    }
+
+    .inner {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(280px, .42fr);
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 38px;
+    }
+
+    .kicker {
+      margin-bottom: 12px;
+      color: var(--red);
+      font-size: .76rem;
+      font-weight: 950;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(2.25rem, 4.9vw, 4.8rem);
+      font-weight: 950;
+      line-height: .93;
+      text-transform: uppercase;
+    }
+
+    .section-head p {
+      margin-bottom: 0;
+      color: var(--steel);
+      line-height: 1.7;
+    }
+
+    .collection {
+      background: var(--white);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .chip {
+      min-height: 40px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--steel);
+      background: var(--white);
+      cursor: pointer;
+      font-size: .76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .chip.active {
+      color: var(--white);
+      border-color: var(--ink);
+      background: var(--ink);
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      position: relative;
+      display: grid;
+      min-height: 520px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #f8f8f5;
+    }
+
+    .product-card::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: linear-gradient(135deg, var(--accent), transparent 34%);
+      opacity: .52;
+    }
+
+    .product-card svg {
+      position: relative;
+      z-index: 1;
+      width: 116%;
+      max-width: none;
+      margin: 22px 0 0 -8%;
+      align-self: start;
+      filter: drop-shadow(0 24px 28px rgba(0,0,0,.22));
+    }
+
+    .product-info {
+      position: relative;
+      z-index: 2;
+      align-self: end;
+      display: grid;
+      gap: 13px;
+      padding: 22px;
+      background: linear-gradient(180deg, transparent, rgba(248,248,245,.96) 18%);
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--steel);
+      font-size: .74rem;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .product-info h3 {
+      margin-bottom: 0;
+      font-size: 1.65rem;
+      line-height: .98;
+      text-transform: uppercase;
+    }
+
+    .product-info p {
+      min-height: 72px;
+      margin-bottom: 0;
+      color: var(--steel);
+      line-height: 1.58;
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .price {
+      font-size: 1.25rem;
+      font-weight: 950;
+    }
+
+    .small-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--red);
+      font-size: .78rem;
+      font-weight: 950;
+      text-transform: uppercase;
+    }
+
+    .service {
+      color: var(--white);
+      background:
+        linear-gradient(135deg, rgba(215,25,47,.13), transparent 36%),
+        #101214;
+    }
+
+    .service .section-head p,
+    .service .kicker {
+      color: rgba(255,255,255,.64);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line-dark);
+      border-left: 1px solid var(--line-dark);
+    }
+
+    .service-card {
+      min-height: 245px;
+      padding: 24px;
+      border-right: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+      background: rgba(255,255,255,.035);
+    }
+
+    .service-card svg {
+      width: 34px;
+      height: 34px;
+      color: var(--red);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .service-card h3 {
+      margin: 54px 0 12px;
+      font-size: 1rem;
+      text-transform: uppercase;
+    }
+
+    .service-card p {
+      margin-bottom: 0;
+      color: rgba(255,255,255,.6);
+      line-height: 1.62;
+    }
+
+    .fit {
+      background: var(--light);
+    }
+
+    .fit-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(330px, .52fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .fit-main,
+    .fit-side {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+
+    .fit-main {
+      padding: clamp(24px, 4vw, 46px);
+    }
+
+    .fit-main p {
+      max-width: 680px;
+      color: var(--steel);
+      line-height: 1.7;
+    }
+
+    .size-tool {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: end;
+      margin-top: 30px;
+    }
+
+    label {
+      display: grid;
+      gap: 11px;
+      color: var(--steel);
+      font-size: .78rem;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--red);
+    }
+
+    .readout {
+      display: grid;
+      width: 138px;
+      min-height: 88px;
+      place-items: center;
+      border-radius: var(--radius);
+      color: var(--white);
+      background: var(--ink);
+    }
+
+    .readout strong {
+      font-size: 2.3rem;
+      line-height: 1;
+    }
+
+    .readout span {
+      color: rgba(255,255,255,.58);
+      font-size: .72rem;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .fit-side {
+      display: grid;
+      align-content: space-between;
+      padding: 24px;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checklist li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: var(--steel);
+      line-height: 1.52;
+    }
+
+    .checklist li::before {
+      width: 9px;
+      height: 9px;
+      margin-top: 7px;
+      content: "";
+      border-radius: 50%;
+      background: var(--red);
+      flex: 0 0 auto;
+    }
+
+    .checklist strong {
+      display: block;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+
+    .contact {
+      padding-bottom: 0;
+      color: var(--white);
+      background: var(--black);
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .75fr) minmax(340px, .55fr);
+      gap: 30px;
+      align-items: start;
+    }
+
+    .contact p {
+      max-width: 560px;
+      color: rgba(255,255,255,.62);
+      line-height: 1.7;
+    }
+
+    .contact-panel {
+      padding: 24px;
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.04);
+    }
+
+    .form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .form input,
+    .form textarea {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius);
+      color: var(--white);
+      background: rgba(255,255,255,.055);
+      padding: 0 14px;
+      outline: none;
+    }
+
+    .form textarea {
+      min-height: 108px;
+      padding-top: 13px;
+      resize: vertical;
+    }
+
+    .form input::placeholder,
+    .form textarea::placeholder {
+      color: rgba(255,255,255,.44);
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .contact-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line-dark);
+      color: rgba(255,255,255,.55);
+    }
+
+    .contact-list strong {
+      color: var(--white);
+    }
+
+    footer {
+      margin-top: 78px;
+      padding: 22px clamp(20px, 4vw, 58px);
+      border-top: 1px solid var(--line-dark);
+      color: rgba(255,255,255,.48);
+      font-size: .82rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-inner,
+      .section-head,
+      .fit-layout,
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-product {
+        min-height: 400px;
+        order: -1;
+      }
+
+      .trust-strip,
+      .products,
+      .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .trust-item:nth-child(2) {
+        border-right: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        padding-inline: 16px;
+      }
+
+      .brand-name span,
+      .nav-action {
+        display: none;
+      }
+
+      h1 {
+        font-size: clamp(3.1rem, 17vw, 4.6rem);
+      }
+
+      .actions .btn,
+      .form .btn {
+        width: 100%;
+      }
+
+      .hero-product {
+        min-height: 310px;
+      }
+
+      .product-label {
+        display: none;
+      }
+
+      .trust-strip,
+      .products,
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-item {
+        border-right: 0;
+      }
+
+      .size-tool {
+        grid-template-columns: 1fr;
+      }
+
+      .readout {
+        width: 100%;
+      }
+
+      .contact-list li,
+      .footer-inner {
+        display: grid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Moto Solution home">
+        <span class="brand-mark">MS</span>
+        <span class="brand-name">
+          Moto Solution
+          <span>Beyond 101</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#collection">Collection</a>
+        <a href="#service">Services</a>
+        <a href="#fit">Fit Guide</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-action" href="#contact">Book Visit</a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-label="Moto Solution hero">
+        <div class="hero-inner">
+          <div>
+            <p class="eyebrow">SABI's Collection</p>
+            <h1>Beyond <span>101</span></h1>
+            <p class="hero-copy">Moto Solution presents SABI's Collection, a premium AGV helmet lineup built around safety, comfort, and sharper riding style.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#collection">
+                View Collection
+                <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn-secondary" href="#fit">
+                Find Your Size
+                <svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M7 12h10"/><path d="M10 17h4"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="hero-product">
+            <svg class="helmet" viewBox="0 0 1200 820" role="img" aria-label="Premium motorcycle helmet">
+              <use href="#helmetArt"></use>
+            </svg>
+            <div class="product-label">
+              <strong>AGV Performance Line</strong>
+              <span>Road, touring, and track-focused helmets selected for serious riders.</span>
+            </div>
+          </div>
+        </div>
+        <div class="trust-strip" aria-label="Store highlights">
+          <div class="trust-item"><strong>AGV</strong><span>Helmet focus</span></div>
+          <div class="trust-item"><strong>22.06</strong><span>Safety minded</span></div>
+          <div class="trust-item"><strong>Fit Lab</strong><span>Size guidance</span></div>
+          <div class="trust-item"><strong>Care</strong><span>Visor and liner support</span></div>
+        </div>
+      </section>
+
+      <section class="collection" id="collection">
+        <div class="inner">
+          <div class="section-head">
+            <div>
+              <p class="kicker">SABI's Collection</p>
+              <h2>Helmets for the way you ride.</h2>
+            </div>
+            <p>A clean selection built for riders who want expert guidance instead of a crowded shelf. Filter by your riding mode and compare the essentials quickly.</p>
+          </div>
+
+          <div class="toolbar" role="group" aria-label="Helmet filters">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="track">Track</button>
+            <button class="chip" data-filter="street">Street</button>
+            <button class="chip" data-filter="touring">Touring</button>
+          </div>
+
+          <div class="products">
+            <article class="product-card" data-type="track" style="--accent: rgba(215,25,47,.5);">
+              <svg viewBox="0 0 1200 820" aria-hidden="true"><use href="#helmetArt"></use></svg>
+              <div class="product-info">
+                <div class="meta"><span>Track</span><span>Carbon shell</span></div>
+                <h3>AGV Pista GP RR</h3>
+                <p>Built for riders who want maximum airflow, wide vision, and aggressive race-position stability.</p>
+                <div class="product-bottom">
+                  <span class="price">$799</span>
+                  <a class="small-link" href="#contact">Ask now <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-type="street" style="--accent: rgba(32,35,38,.35);">
+              <svg viewBox="0 0 1200 820" aria-hidden="true"><use href="#helmetArt"></use></svg>
+              <div class="product-info">
+                <div class="meta"><span>Street</span><span>Lightweight</span></div>
+                <h3>AGV K6 S</h3>
+                <p>A sharp daily helmet with a light shell feel, balanced noise control, and clean urban styling.</p>
+                <div class="product-bottom">
+                  <span class="price">$429</span>
+                  <a class="small-link" href="#contact">Ask now <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-type="touring" style="--accent: rgba(201,163,91,.44);">
+              <svg viewBox="0 0 1200 820" aria-hidden="true"><use href="#helmetArt"></use></svg>
+              <div class="product-info">
+                <div class="meta"><span>Touring</span><span>Comfort fit</span></div>
+                <h3>AGV Sportmodular</h3>
+                <p>Long-distance comfort, clean ventilation, and practical visor support for extended rides.</p>
+                <div class="product-bottom">
+                  <span class="price">$519</span>
+                  <a class="small-link" href="#contact">Ask now <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="service" id="service">
+        <div class="inner">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Professional service</p>
+              <h2>More than a helmet sale.</h2>
+            </div>
+            <p>Moto Solution is positioned like a premium fitting counter, where the right helmet is matched to the rider, not just the bike.</p>
+          </div>
+          <div class="service-grid">
+            <article class="service-card">
+              <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-5"/></svg>
+              <h3>Safety Check</h3>
+              <p>Shell type, certification focus, visor lock, and retention checks explained clearly.</p>
+            </article>
+            <article class="service-card">
+              <svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M7 12h10"/><path d="M10 17h4"/></svg>
+              <h3>Fit Session</h3>
+              <p>Head shape, cheek pressure, eyewear space, and liner break-in reviewed before purchase.</p>
+            </article>
+            <article class="service-card">
+              <svg viewBox="0 0 24 24"><path d="M4 13c4-7 12-7 16 0"/><path d="M8 13c2-3 6-3 8 0"/><path d="M12 13v7"/></svg>
+              <h3>Vent Setup</h3>
+              <p>Airflow and visor combinations matched to city heat, highway speeds, and weather.</p>
+            </article>
+            <article class="service-card">
+              <svg viewBox="0 0 24 24"><path d="M5 19h14"/><path d="M8 19V9l4-4 4 4v10"/><path d="M9 13h6"/></svg>
+              <h3>Helmet Care</h3>
+              <p>Visor cleaning, liner care, and storage advice to keep the helmet fresh longer.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="fit" id="fit">
+        <div class="inner fit-layout">
+          <div class="fit-main">
+            <p class="kicker">Quick fit guide</p>
+            <h2>Start with the right size.</h2>
+            <p>Use the slider as a starting point. A final fit should still be checked in person because helmet shape and cheek-pad pressure matter as much as the number.</p>
+            <div class="size-tool">
+              <label for="headSize">
+                Head measurement: <span id="cmValue">58 cm</span>
+                <input id="headSize" type="range" min="53" max="64" value="58">
+              </label>
+              <div class="readout" aria-live="polite">
+                <strong id="helmetSize">M</strong>
+                <span>Suggested</span>
+              </div>
+            </div>
+          </div>
+          <aside class="fit-side">
+            <ul class="checklist">
+              <li><span><strong>Secure crown</strong> Helmet should feel even, firm, and pressure-free.</span></li>
+              <li><span><strong>Cheek support</strong> Pads should hold your face without painful pinching.</span></li>
+              <li><span><strong>Vision check</strong> Visor opening should match your riding posture.</span></li>
+            </ul>
+            <a class="btn btn-primary" href="#contact">Book a fitting</a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <div class="inner contact-layout">
+          <div>
+            <p class="kicker">Visit Moto Solution</p>
+            <h2>Ready to go beyond 101?</h2>
+            <p>Share what you ride, how you ride, and what helmet you are considering. The showroom can guide you toward a smarter AGV setup.</p>
+            <ul class="contact-list">
+              <li><span>Phone</span><strong>+1 555 101 2026</strong></li>
+              <li><span>Email</span><strong>hello@motosolution.com</strong></li>
+              <li><span>Hours</span><strong>Mon-Sat, 10 AM-8 PM</strong></li>
+            </ul>
+          </div>
+          <div class="contact-panel">
+            <form class="form" action="mailto:hello@motosolution.com" method="post" enctype="text/plain">
+              <input name="name" placeholder="Your name" aria-label="Your name">
+              <input name="bike" placeholder="Motorcycle model" aria-label="Motorcycle model">
+              <textarea name="message" placeholder="Tell us what helmet you need" aria-label="Tell us what helmet you need"></textarea>
+              <button class="btn btn-primary" type="submit">Send inquiry</button>
+            </form>
+          </div>
+        </div>
+        <footer>
+          <div class="footer-inner">
+            <span>Moto Solution - Beyond 101</span>
+            <span>Premium AGV helmet showroom</span>
+          </div>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="helmetArt" viewBox="0 0 1200 820">
+      <defs>
+        <linearGradient id="shell" x1="13%" y1="14%" x2="90%" y2="88%">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset=".34" stop-color="#dfe4e6"/>
+          <stop offset=".78" stop-color="#9ca7ad"/>
+          <stop offset="1" stop-color="#586168"/>
+        </linearGradient>
+        <linearGradient id="visor" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#050607"/>
+          <stop offset=".55" stop-color="#12191f"/>
+          <stop offset="1" stop-color="#213742"/>
+        </linearGradient>
+        <filter id="helmetShadow" x="-20%" y="-20%" width="145%" height="150%">
+          <feDropShadow dx="18" dy="42" stdDeviation="34" flood-color="#000000" flood-opacity=".38"/>
+        </filter>
+      </defs>
+      <ellipse cx="620" cy="702" rx="430" ry="78" fill="#000" opacity=".18"/>
+      <g filter="url(#helmetShadow)">
+        <path d="M135 429c-6-106 42-208 134-278C371 74 530 52 681 83c222 45 368 178 445 344 25 53 20 126-16 175-57 76-185 121-354 126-184 6-359-29-481-99-87-50-135-112-140-200Z" fill="url(#shell)"/>
+        <path d="M386 557c126 22 344 30 567 2 75-10 154-45 194-94 17 57 5 119-39 166-63 67-195 101-362 99-184-2-318-42-360-105-18-27-18-51 0-68Z" fill="#3d454b" opacity=".62"/>
+        <path d="M323 263c132-88 334-101 524-33 145 52 247 140 296 235-86-50-211-85-374-106-194-24-350-9-460 38-41 18-62 1-56-44 5-34 26-65 70-90Z" fill="url(#visor)"/>
+        <path d="M320 260c157-100 388-105 594-7 64 30 128 75 171 126-176-75-425-101-674-57-68 12-120 31-159 57 7-47 31-88 68-119Z" fill="#07090b"/>
+        <path d="M388 291c192-66 436-42 614 68" fill="none" stroke="#f7ffff" stroke-width="11" stroke-linecap="round" opacity=".48"/>
+        <path d="M235 412c69-128 206-225 361-262 142-34 314-18 445 49" fill="none" stroke="#d7192f" stroke-width="25" stroke-linecap="round"/>
+        <path d="M259 454c72-118 199-204 341-238 120-28 257-20 374 25" fill="none" stroke="#c9a35b" stroke-width="10" stroke-linecap="round"/>
+        <path d="M420 604h452" stroke="#151719" stroke-width="68" stroke-linecap="round"/>
+        <path d="M458 604h76M598 604h76M739 604h76" stroke="#c2ccd0" stroke-width="11" stroke-linecap="round" opacity=".58"/>
+        <path d="M192 465c24 71 89 125 195 162 107 37 250 49 432 36" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".3"/>
+        <circle cx="1005" cy="521" r="42" fill="#20262b" stroke="#e3e8ea" stroke-width="7" opacity=".9"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <script>
+    const chips = document.querySelectorAll(".chip");
+    const products = document.querySelectorAll(".product-card");
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const filter = chip.dataset.filter;
+        chips.forEach((item) => item.classList.toggle("active", item === chip));
+        products.forEach((product) => {
+          product.hidden = filter !== "all" && product.dataset.type !== filter;
+        });
+      });
+    });
+
+    const range = document.querySelector("#headSize");
+    const cmValue = document.querySelector("#cmValue");
+    const helmetSize = document.querySelector("#helmetSize");
+
+    const getSize = (cm) => {
+      if (cm <= 54) return "XS";
+      if (cm <= 56) return "S";
+      if (cm <= 58) return "M";
+      if (cm <= 60) return "L";
+      if (cm <= 62) return "XL";
+      return "2XL";
+    };
+
+    range.addEventListener("input", () => {
+      const cm = Number(range.value);
+      cmValue.textContent = `${cm} cm`;
+      helmetSize.textContent = getSize(cm);
+    });
+  </script>
+</body>
+</html>
